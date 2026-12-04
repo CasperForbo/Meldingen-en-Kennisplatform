@@ -32,11 +32,9 @@
                         <textarea id="beschrijving" name="beschrijving" required>{{ melding.beschrijving }}</textarea><br>
 
                         <select id="categorie" name="categorie">
-                            <option value="Lijn 1" {% if melding.categorie == 'Lijn 1' %}selected{% endif %}>Lijn 1</option>
-                            <option value="Diepdruk" {% if melding.categorie == 'Diepdruk' %}selected{% endif %}>Diepdruk</option>
-                            <option value="Lijn 2/3" {% if melding.categorie == 'Lijn 2/3' %}selected{% endif %}>Lijn 2/3</option>
-                            <option value="Multilijn" {% if melding.categorie == 'Multilijn' %}selected{% endif %}>Multilijn</option>
-                            <option value="Infinity" {% if melding.categorie == 'Infinity' %}selected{% endif %}>Infinity</option>
+                            {% for categorie in options.categories %}
+                                <option value="{{ categorie.id }}" {% if melding.categorie_id == categorie.id %}selected{% endif %}>{{ categorie.naam }}</option>
+                            {% endfor %}
                         </select><br>
 
                         <select id="prioriteit" name="prioriteit">
@@ -47,10 +45,9 @@
                         </select><br>
 
                         <select id="status" name="status">
-                            <option value="Nieuw" {% if melding.status == 'Nieuw' %}selected{% endif %}>Nieuw</option>
-                            <option value="In Behandeling" {% if melding.status == 'In Behandeling' %}selected{% endif %}>In Behandeling</option>
-                            <option value="Opgelost" {% if melding.status == 'Opgelost' %}selected{% endif %}>Opgelost</option>
-                            <option value="Gesloten" {% if melding.status == 'Gesloten' %}selected{% endif %}>Gesloten</option>
+                            {% for status in options.statuses %}
+                                <option value="{{ status.id }}" {% if melding.status_id == status.id %}selected{% endif %}>{{ status.naam }}</option>
+                            {% endfor %}
                         </select><br>
 
                         <textarea id="oplossing" name="oplossing" placeholder="Indien geen oplossing laat dit veld leeg.">{{ melding.oplossing }}</textarea><br>

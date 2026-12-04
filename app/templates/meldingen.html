@@ -36,21 +36,18 @@
                             Categorie
                             <select id="filter-categorie" name="categorie">
                                 <option value="">Alle categorieen</option>
-                                <option value="Lijn1" {% if filters.categorie == 'Lijn1' %}selected{% endif %}>Lijn 1</option>
-                                <option value="diepdruk" {% if filters.categorie == 'diepdruk' %}selected{% endif %}>Diepdruk</option>
-                                <option value="lijn23" {% if filters.categorie == 'lijn23' %}selected{% endif %}>Lijn 2/3</option>
-                                <option value="multilijn" {% if filters.categorie == 'multilijn' %}selected{% endif %}>Multilijn</option>
-                                <option value="infinity" {% if filters.categorie == 'infinity' %}selected{% endif %}>Infinity</option>
+                                {% for categorie in options.categories %}
+                                    <option value="{{ categorie.id }}" {% if filters.categorie == categorie.id|string %}selected{% endif %}>{{ categorie.naam }}</option>
+                                {% endfor %}
                             </select>
                         </label>
                         <label class="filter-field" for="filter-status">
                             Status
                             <select id="filter-status" name="status">
                                 <option value="">Alle statussen</option>
-                                <option value="nieuw" {% if filters.status == 'nieuw' %}selected{% endif %}>Nieuw</option>
-                                <option value="in_behandeling" {% if filters.status == 'in_behandeling' %}selected{% endif %}>In behandeling</option>
-                                <option value="opgelost" {% if filters.status == 'opgelost' %}selected{% endif %}>Opgelost</option>
-                                <option value="gesloten" {% if filters.status == 'gesloten' %}selected{% endif %}>Gesloten</option>
+                                {% for status in options.statuses %}
+                                    <option value="{{ status.id }}" {% if filters.status == status.id|string %}selected{% endif %}>{{ status.naam }}</option>
+                                {% endfor %}
                             </select>
                         </label>
                         <label class="filter-field" for="filter-prioriteit">
@@ -78,11 +75,28 @@
                                         <div class="melding-beschrijving">{{ melding.beschrijving }}</div>
                                     </div>
                                     <div class="melding-box-2">
-                                        <div class="melding-categorie">{{ melding.categorie }}</div>
-                                        <div class="melding-status">{{ melding.status }}</div>
-                                        <div class="melding-prioriteit">{{ melding.prioriteit }}</div>
-                                        <div class="melding-oplossing">{{ 'True' if melding.oplossing else 'False' }}</div>
-                                        <div class="melding-datum">{{ melding.datum.strftime('%d-%m-%Y') if melding.datum else '' }}</div>
+                                        <div class="melding-meta-groep">
+                                            <div class="melding-meta melding-categorie">
+                                                <span>Categorie</span>
+                                                <strong>{{ melding.categorie }}</strong>
+                                            </div>
+                                            <div class="melding-meta melding-status">
+                                                <span>Status</span>
+                                                <strong>{{ melding.status }}</strong>
+                                            </div>
+                                            <div class="melding-meta melding-prioriteit">
+                                                <span>Prioriteit</span>
+                                                <strong>{{ melding.prioriteit }}</strong>
+                                            </div>
+                                            <div class="melding-meta melding-oplossing {{ 'heeft-oplossing' if melding.oplossing|trim else 'geen-oplossing' }}">
+                                                <span>Oplossing</span>
+                                                <strong>{{ 'Ja' if melding.oplossing|trim else 'Nee' }}</strong>
+                                            </div>
+                                        </div>
+                                        <div class="melding-meta melding-datum">
+                                            <span>Datum</span>
+                                            <strong>{{ melding.datum.strftime('%d-%m-%Y') if melding.datum else 'Onbekend' }}</strong>
+                                        </div>
                                     </div>
                                 </a>
                             {% endfor %}

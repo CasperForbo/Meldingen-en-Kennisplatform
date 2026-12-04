@@ -45,16 +45,11 @@
 
                         <textarea id="beschrijving" name="beschrijving" required></textarea><br>
 
-                        <!-- Categorieën ------------------------------------------------------->
                         <dropdown>
                                 <select id="categorie" name="categorie">
-                                    
-                                    <option value="Lijn 1">Lijn 1</option>
-                                    <option value="Diepdruk">Diepdruk</option>
-                                    <option value="Lijn 2/3">Lijn 2/3</option>
-                                    <option value="Multilijn">Multilijn</option>
-                                    <option value="Infinity">Infinity</option>
-
+                                    {% for categorie in options.categories %}
+                                        <option value="{{ categorie.id }}">{{ categorie.naam }}</option>
+                                    {% endfor %}
                                 </select>
                         </dropdown><br>
 
@@ -70,15 +65,11 @@
                                 </select>
                         </dropdown><br>
 
-                        <!-- Status ------------------------------------------------------------>
                         <dropdown>
                                 <select id="status" name="status">
-                                    
-                                    <option value="Nieuw">Nieuw</option>
-                                    <option value="In Behandeling">In Behandeling</option>
-                                    <option value="Opgelost">Opgelost</option>
-                                    <option value="Gesloten">Gesloten</option>
-
+                                    {% for status in options.statuses %}
+                                        <option value="{{ status.id }}">{{ status.naam }}</option>
+                                    {% endfor %}
                                 </select>    
                         </dropdown><br>
 

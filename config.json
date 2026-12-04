@@ -2,9 +2,26 @@
   "database": {
     "connection_string_env": "DATABASE_CONNECTION_STRING",
     "connection_string": "DRIVER={SQL SERVER};SERVER=xfsnl02sql2590;DATABASE=TestCasper;Trust_Connection=yes;",
-    "table": "dbo.meldingen"
+    "table": "dbo.melding",
+    "category_table": "dbo.categorie",
+    "status_table": "dbo.status"
   },
   "routes": {
     "prefix": ""
+  },
+  "choices": {
+    "categories": [
+      "Lijn 1",
+      "Diepdruk",
+      "Lijn 2/3",
+      "Multilijn",
+      "Infinity"
+    ],
+    "statuses": [
+      "Nieuw",
+      "In Behandeling",
+      "Opgelost",
+      "Gesloten"
+    ]
   }
 }

@@ -35,10 +35,11 @@ niet voor een productieomgeving.
 
 4. DATABASE INSTELLEN
 ---------------------
-De database-instellingen staan in config.json. De applicatie verwacht een tabel
-met de naam dbo.meldingen. Het SQL-script om die tabel aan te maken staat in
-app/models/schema.sql. Voer dit script uit in de bedoelde SQL Server-database
-voordat je de applicatie gebruikt.
+De database-instellingen en formulierkeuzes staan in config.json. Bij het eerste
+webverzoek maakt de applicatie de tabellen dbo.melding, dbo.categorie en dbo.status
+aan als die nog niet bestaan. De categorie- en statusopties uit config.json
+worden daarbij in de bijbehorende tabellen opgeslagen. Het equivalente SQL-script
+staat in app/models/schema.sql en kan ook handmatig worden uitgevoerd.
 
 De configuratie verwijst naar de omgevingsvariabele
 DATABASE_CONNECTION_STRING. Als deze variabele is ingesteld, gebruikt de
@@ -47,15 +48,19 @@ Configureer de verbindingswaarde passend bij jouw server, database,
 authenticatiemethode en geïnstalleerde ODBC-driver. Deel een connection string
 met wachtwoorden niet in broncode of in versiebeheer.
 
-De tabel bevat deze velden:
+De tabel dbo.melding bevat deze velden:
 - id: automatisch gegenereerd uniek nummer
 - probleem: korte titel, maximaal 255 tekens
 - beschrijving: uitgebreide probleembeschrijving
-- categorie: afdeling of productielijn
-- status: voortgang van de melding
+- categorie_id: verwijzing naar dbo.categorie.id
+- status_id: verwijzing naar dbo.status.id
 - prioriteit: urgentie
 - oplossing: vastgelegde oplossing; de databasekolom is verplicht
 - datum: datum en tijd waarop de melding is aangemaakt
+
+Pas de lijsten choices.categories en choices.statuses in config.json aan om
+formulierkeuzes te wijzigen. Verwijderde keuzes worden inactief gemaakt zodat
+bestaande meldingen hun verwijzing en leesbare naam behouden.
 
 5. DE APPLICATIE GEBRUIKEN
 --------------------------
@@ -82,10 +87,8 @@ Pas de velden aan en klik op Opslaan. Met Verwijderen wordt de melding definitie
 uit de database verwijderd; bevestig de browsermelding om door te gaan. Een
 melding met een onbekend ID geeft een 404-pagina.
 
-Beschikbare formulierkeuzes:
-- Categorie: Lijn 1, Diepdruk, Lijn 2/3, Multilijn, Infinity
-- Status: Nieuw, In Behandeling, Opgelost, Gesloten
-- Prioriteit: Laag, Normaal, Hoog, Kritiek
+De standaardkeuzes voor categorie en status staan in config.json. De prioriteiten
+zijn Laag, Normaal, Hoog en Kritiek.
 
 6. BELANGRIJKE BEKENDE BEPERKING
 --------------------------------
@@ -104,7 +107,7 @@ Bijvoorbeeld: een melding kan de categorie "Lijn 1" hebben terwijl het filter
   meldingen, toevoegen, aanpassen en verwijderen.
 - app/models/database.py: voert SQL Server-query's uit voor lezen, opslaan,
   aanpassen, verwijderen, zoeken en filteren.
-- app/models/schema.sql: maakt de meldingen-tabel aan als die nog niet bestaat.
+- app/models/schema.sql: maakt de melding-, categorie- en status-tabellen aan.
 - app/templates/dashboard.html: dashboardpagina.
 - app/templates/add.html: formulier voor een nieuwe melding.
 - app/templates/meldingen.html: zoek- en filterpagina met het meldingenoverzicht.

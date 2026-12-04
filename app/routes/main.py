@@ -4,9 +4,9 @@ from datetime import datetime
 from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 if __package__ and "." in __package__:
-    from ..models.database import delete_melding, get_melding, get_meldingen, save_melding, update_melding
+    from ..models.database import delete_melding, get_melding, get_meldingen, get_options, save_melding, update_melding
 else:
-    from models.database import delete_melding, get_melding, get_meldingen, save_melding, update_melding
+    from models.database import delete_melding, get_melding, get_meldingen, get_options, save_melding, update_melding
 
 main = Blueprint("main", __name__)
 
@@ -30,7 +30,7 @@ def index():
 
 @main.get("/add")
 def add():
-    return render_template("add.html")
+    return render_template("add.html", options=get_options())
 
 @main.get("/meldingen")
 def meldingen():
@@ -40,8 +40,13 @@ def meldingen():
         "prioriteit": request.args.get("prioriteit", "").strip(),
         "search": request.args.get("q", "").strip(),
     }
+    for field in ("categorie", "status"):
+        value = filters[field]
+        if value and not value.isdigit():
+            abort(400)
+        filters[field] = int(value) if value else ""
     meldingen = get_meldingen(**filters)
-    return render_template("meldingen.html", meldingen=meldingen, filters=filters)
+    return render_template("meldingen.html", meldingen=meldingen, filters=filters, options=get_options())
 
 
 @main.route("/meldingen/<int:melding_id>", methods=["GET", "POST"])
@@ -55,14 +60,14 @@ def melding_detail(melding_id):
             melding_id=melding_id,
             probleem=request.form.get("probleem", "").strip(),
             beschrijving=request.form.get("beschrijving", "").strip(),
-            categorie=request.form.get("categorie", "Lijn 1"),
-            status=request.form.get("status", "Nieuw"),
+            categorie_id=int(request.form["categorie"]),
+            status_id=int(request.form["status"]),
             prioriteit=request.form.get("prioriteit", "Laag"),
             oplossing=request.form.get("oplossing", "").strip(),
         )
         return redirect(url_for("main.meldingen"))
 
-    return render_template("melding_detail.html", melding=melding)
+    return render_template("melding_detail.html", melding=melding, options=get_options())
 
 
 @main.post("/meldingen/<int:melding_id>/delete")
@@ -76,8 +81,8 @@ def add_melding():
     save_melding(
         probleem=request.form.get("probleem", "").strip(),
         beschrijving=request.form.get("beschrijving", "").strip(),
-        categorie=request.form.get("categorie", "Lijn1"),
-        status=request.form.get("status", "nieuw"),
+        categorie_id=int(request.form["categorie"]),
+        status_id=int(request.form["status"]),
         prioriteit=request.form.get("prioriteit", "laag"),
         oplossing=request.form.get("oplossing", "oplossing").strip(),
         datum=datetime.now()
