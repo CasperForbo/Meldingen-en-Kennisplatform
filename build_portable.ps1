@@ -6,6 +6,9 @@ $distPath = Join-Path $projectRoot "dist"
 $workPath = Join-Path $projectRoot "build"
 $packagePath = Join-Path $distPath "Meldingen-en-Kennisplatform"
 $zipPath = Join-Path $distPath "Meldingen-en-Kennisplatform-portable.zip"
+$configPath = Join-Path $projectRoot "config.json"
+$templatesPath = Join-Path $projectRoot "app\templates"
+$staticPath = Join-Path $projectRoot "app\static"
 
 Push-Location $projectRoot
 try {
@@ -17,9 +20,9 @@ try {
         --distpath $distPath `
         --workpath $workPath `
         --specpath $workPath `
-        --add-data "config.json;." `
-        --add-data "app\templates;app\templates" `
-        --add-data "app\static;app\static" `
+        --add-data "$configPath;." `
+        --add-data "$templatesPath;app\templates" `
+        --add-data "$staticPath;app\static" `
         "run_portable.py"
     if ($LASTEXITCODE -ne 0) {
         throw "PyInstaller failed with exit code $LASTEXITCODE."
