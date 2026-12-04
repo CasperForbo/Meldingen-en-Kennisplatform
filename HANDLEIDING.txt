@@ -15,6 +15,28 @@ Microsoft SQL Server.
 - Microsoft SQL Server met een bereikbare database
 - Een passende Microsoft SQL Server ODBC-driver voor pyodbc
 
+Voor een portable Windows-build zijn Python en de Python-pakketten niet nodig
+op de pc waarop de applicatie gestart wordt. SQL Server, netwerktoegang en een
+passende Microsoft SQL Server ODBC-driver blijven wel vereist.
+
+2a. PORTABLE WINDOWS-BUILD
+--------------------------
+Op GitHub open je Actions en start je de workflow "Build portable Windows app".
+Download na afloop het artifact "Meldingen-en-Kennisplatform-portable", pak het
+ZIP-bestand uit en start Meldingen-en-Kennisplatform.exe. De browser opent
+automatisch. Sluit het terminalvenster om de applicatie te stoppen.
+
+Lokaal bouwen kan vanuit PowerShell in de projectmap. Installeer eerst de
+applicatiepakketten en PyInstaller:
+
+    python -m pip install -r requirements.txt pyinstaller
+    .\build_portable.ps1
+
+Het ZIP-bestand wordt aangemaakt als
+dist\Meldingen-en-Kennisplatform-portable.zip. Alleen de Python-runtime en
+Python-pakketten zijn inbegrepen; de geconfigureerde SQL Server en ODBC-driver
+worden niet meegeleverd.
+
 3. INSTALLEREN EN STARTEN
 -------------------------
 Voer de volgende opdrachten uit in PowerShell, vanuit de hoofdmap van het
